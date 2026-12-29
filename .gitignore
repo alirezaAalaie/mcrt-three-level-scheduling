@@ -1,0 +1,27 @@
+# Python bytecode and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated outputs and plots
+outputs/
+*.png
+
+# Environment and secrets
+.env
+.env.*
+
+# Editor / OS metadata
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
