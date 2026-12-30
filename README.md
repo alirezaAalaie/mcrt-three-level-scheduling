@@ -47,11 +47,28 @@ Core modules use only the Python standard library (`>=3.11`) and tests use `unit
 - `src/mcrt/partitioner.py`: priority-ordered Worst-Fit partitioned allocation.
 - `src/mcrt/planner.py`: Phase 1 schedule-plan builder (`DROP` passthrough; `DEGRADE` raises `NotImplementedError`).
 
-### Part B — Simulation & Evaluation (separate branch)
-- Discrete-event simulator, `DROP` scheduling policy implementation, metrics extraction, experiment sweeps, and plotting.
+### Part B — Simulation & Evaluation (`feat/part-b-online`)
+- `src/mcrt/scheduler.py`: `DroppingEDFScheduler` implementing the `SchedulingPolicy` protocol for `ExecutionPolicy.DROP`.
+- `src/mcrt/simulator.py`: event-driven multicore partitioned simulator (`simulate`, `default_policy_factory`) supporting `ModeScope.GLOBAL` and `ModeScope.PER_CORE`.
+- `src/mcrt/metrics.py`: `compute_metrics` producing `MetricsReport` and per-criticality `CriticalityMetrics`.
+- `src/mcrt/plotting.py`: Agg-backend `matplotlib` helpers (`plot_gantt`, `plot_core_utilization`, `plot_baseline_sweep`).
+- `src/mcrt/runner.py`: programmatic API (`run_single`, `run_sweep`, `run_phase1_demo`) and CLI entry point.
 
 ## Running Tests
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+## Running Simulations & Phase 1 Demo
+
+```bash
+# Generate smoke plots and summary JSON in outputs/
+PYTHONPATH=src python3 -m mcrt.runner --demo --out-dir outputs
+
+# Single run
+PYTHONPATH=src python3 -m mcrt.runner --seed 2026 --cores 4 --n-tasks 16 --u-lo 1.6 --h-max 1000 --scenario controlled
+
+# Parameter sweep
+PYTHONPATH=src python3 -m mcrt.runner --sweep --cores 4 --n-tasks 16 --seeds 20 --h-max 1000 --out-dir outputs
 ```
